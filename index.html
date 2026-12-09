@@ -3,11 +3,34 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c3528;background:#f2f6f0}*{box-sizing:border-box}body{margin:0}header{background:linear-gradient(125deg,#174b38,#3d8061);color:white;text-align:center;padding:38px 16px}h1{font-size:clamp(1.8rem,5vw,2.8rem);margin:8px 0}header p{margin:0;opacity:.94}.wrap{max-width:880px;margin:24px auto;padding:0 16px}.card{background:white;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 5px 20px #183c2710}h2{margin:0 0 14px;font-size:1.35rem}.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.route{border:2px solid #c9dfcf;background:#f6faf6;border-radius:13px;padding:18px 12px;cursor:pointer;color:#224b34;font-size:1.05rem;font-weight:750;text-align:left}.route small{display:block;font-size:.83rem;font-weight:400;margin-top:5px}.route[aria-pressed="true"]{background:#d9efdf;border-color:#176b44;box-shadow:inset 0 0 0 1px #176b44}.route:focus-visible,.btn:focus-visible{outline:3px solid #f2ae46;outline-offset:3px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stat{background:#eaf4ec;padding:14px 6px;text-align:center;border-radius:12px}.stat strong{display:block;font-size:1.4rem}.stat small{color:#496352}.btn{display:block;text-align:center;text-decoration:none;background:#196b47;color:white;padding:15px;border-radius:10px;font-weight:700;margin:10px 0}.btn.alt{background:#e7f3e9;color:#16583a}.btn[aria-disabled="true"]{background:#d9dfd9;color:#5b665d;pointer-events:none}.station{border:2px solid #dfb76c;background:#fff8e9}.station h2{color:#794609}.station .offer{font-size:1.1rem;font-weight:700;color:#704409}.compact{padding:16px 20px}.compact h2{font-size:1.05rem}.compact .btn{padding:10px;font-size:.9rem;margin:7px 0}.compact .note{font-size:.82rem}.info-box{background:#eff7f0;border-left:4px solid #28774e;border-radius:9px;padding:13px 16px;margin:12px 0;line-height:1.6}.liability-box{background:#fff3e8;border-left:4px solid #bd702f;border-radius:9px;padding:13px 16px;margin:14px 0;line-height:1.6}.contacts a{color:#176b44}.rest-icon{background:#fff7e7;border:2px solid #ab641d;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-size:21px;box-shadow:0 2px 6px #3334}.note{color:#52685a;font-size:.92rem;line-height:1.6}#map{height:390px;border-radius:12px;background:#eaf0e9;overflow:hidden}#mapstatus{font-size:.93rem;min-height:1.5em;color:#476453}footer{text-align:center;padding:20px;color:#607366;font-size:.85rem}@media(max-width:480px){.card{padding:16px}.stats{gap:6px}.stat strong{font-size:1.08rem}.route{padding:13px 9px;font-size:.96rem}#map{height:310px}}
+
+/* Silvester flyer visual theme: dark forest, gold fireworks, warm gold accents */
+:root{color:#f4eddb;background:#061d13}
+body{background:radial-gradient(ellipse at 12% 18%,#1d452a 0%,transparent 45%),radial-gradient(ellipse at 90% 60%,#24432a 0%,transparent 42%),linear-gradient(155deg,#061a12,#102a1c 55%,#06170f);color:#f3eddf;min-height:100vh}
+header{background:linear-gradient(180deg,rgba(1,20,10,.10),rgba(3,24,13,.72) 70%,#0b291a),url('SC_Hof_Flyer_Header.jpg') center 30% / cover no-repeat;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:30px 18px 35px;border-bottom:2px solid #cda75e}
+header img{height:100px!important;background:rgba(4,25,13,.78)!important;border:1px solid #cba35d;border-radius:50%!important;padding:10px!important;box-shadow:0 0 25px #f6ce743d}
+header h1{color:#ffe5a0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.1rem,6vw,3.5rem);text-shadow:0 2px 15px #000,0 0 20px #ba873c;margin:12px 0 8px}
+header p{color:#f4e7cb;letter-spacing:.07em}
+.card{background:#102c1f;border:1px solid #866e3f;box-shadow:0 8px 28px #0005;color:#f2eddf}
+h2,.card h2{color:#f5d58d}
+.route{background:#193b29;color:#f9e7c2;border-color:#9c7a43}
+.route small{color:#d5c4a0}
+.route[aria-pressed="true"]{background:#355035;border-color:#efc46c;box-shadow:inset 0 0 0 1px #efc46c}
+.stat{background:#1c3b2b}.stat small,.note,#mapstatus{color:#d1c7ad}
+.info-box{background:#1b3b2c;border-left-color:#bda05d;color:#f4e9d2}
+.liability-box{background:#382b20;border-left-color:#d7a258;color:#f5e8d5}
+.station{background:#2e291c;border:2px solid #d7b66f}
+.station h2,.station .offer{color:#ffdf98}
+.btn{background:#d5ae63;color:#15291c}.btn.alt{background:#254b32;color:#f6e0a9;border:1px solid #8b7446}
+.contacts a{color:#f8d48a}
+#map{border:2px solid #9d824c}
+footer{color:#ddcba8}
+@media(max-width:480px){header{min-height:275px}header img{height:76px!important}header h1{font-size:2rem}}
 </style></head><body>
 <header><img src="SC_HOF_Logo.png" alt="SC Hof Logo" style="height:125px;max-width:80%;object-fit:contain;background:white;border-radius:14px;padding:8px"><h1>Silvesterwandertag 2026</h1><p>Wähle deine Strecke und folge der offiziellen Route</p></header>
 <main class="wrap">
 <section class="card"><h2>🥾 Wähle deine Wanderroute</h2>
-<div class="routes" role="group" aria-label="Wanderroute auswählen"><button class="route" id="short" type="button" aria-pressed="true">🌿 Kleine Runde<small>Kürzere Wanderstrecke</small></button><button class="route" id="long" type="button" aria-pressed="false">⛰️ Zusatzrunde für Motivierte<small>Längere Wanderstrecke</small></button></div>
+<div class="routes" role="group" aria-label="Wanderroute auswählen"><button class="route" id="short" type="button" aria-pressed="true">🌿 Kleine Runde<small>Kürzere Wanderstrecke</small></button><button class="route" id="long" type="button" aria-pressed="false">⛰️ Zusatzrunde für Motivierte<small>Erweiterte Strecke</small></button></div>
 <h2 id="routetitle" style="margin-top:24px">Kleine Runde</h2>
 <div class="stats"><div class="stat"><strong id="distance">–</strong><small>Strecke</small></div><div class="stat"><strong id="ascent">–</strong><small>Aufstieg</small></div><div class="stat"><strong id="duration">–</strong><small>Gehzeit*</small></div></div>
 <p class="note">*Grobe Schätzung bei 4 km/h zuzüglich 1 Stunde pro 600 Höhenmeter Aufstieg, ohne Pausen.</p>
