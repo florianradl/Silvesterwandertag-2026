@@ -26,8 +26,22 @@ h2,.card h2{color:#f5d58d}
 #map{border:2px solid #9d824c}
 footer{color:#ddcba8}
 @media(max-width:480px){header{min-height:275px}header img{height:76px!important}header h1{font-size:2rem}}
+
+/* Expanded flyer-inspired layout and gentle animated fireworks */
+.wrap{max-width:1240px;padding:0 22px}
+header{position:relative;isolation:isolate;overflow:hidden;min-height:300px;justify-content:center;padding:70px 24px 48px}
+header h1,header p{position:relative;z-index:3}
+header h1{font-size:clamp(2.2rem,5.4vw,4.6rem)}
+body{position:relative;overflow-x:hidden}
+body::before,body::after{content:"";position:absolute;z-index:-1;pointer-events:none;top:340px;bottom:0;width:min(18vw,280px);opacity:.33;background-image:radial-gradient(circle at 50% 20%,#c99b46 0 2px,transparent 4px),radial-gradient(circle at 75% 50%,#eac576 0 1px,transparent 3px),radial-gradient(circle at 20% 70%,#e2ac58 0 2px,transparent 4px);background-size:130px 240px,110px 190px,170px 310px}
+body::before{left:0}body::after{right:0;transform:scaleX(-1)}
+header::before,header::after{content:"";position:absolute;z-index:1;width:280px;height:280px;top:4px;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(from 8deg,transparent 0deg 12deg,#ffe4a1 13deg 14deg,transparent 15deg 26deg);-webkit-mask:radial-gradient(circle,transparent 0 8%,#000 12% 18%,transparent 20% 29%,#000 31% 48%,transparent 53%);mask:radial-gradient(circle,transparent 0 8%,#000 12% 18%,transparent 20% 29%,#000 31% 48%,transparent 53%);filter:drop-shadow(0 0 9px #ffce67);animation:fireworkGlow 3.5s ease-in-out infinite}
+header::before{left:3%}header::after{right:3%;animation-delay:1.4s;transform:scale(.82)}
+@keyframes fireworkGlow{0%,100%{opacity:.08;filter:drop-shadow(0 0 2px #ffd980)}35%{opacity:.85;filter:drop-shadow(0 0 13px #ffcf6d)}65%{opacity:.25}}
+@media(max-width:700px){.wrap{padding:0 12px}header{min-height:245px;padding:55px 12px 35px}header::before,header::after{width:155px;height:155px;top:12px;opacity:.5}header::before{left:-45px}header::after{right:-45px}body::before,body::after{display:none}}
+@media(prefers-reduced-motion:reduce){header::before,header::after{animation:none;opacity:.28}}
 </style></head><body>
-<header><img src="SC_HOF_Logo.png" alt="SC Hof Logo" style="height:125px;max-width:80%;object-fit:contain;background:white;border-radius:14px;padding:8px"><h1>Silvesterwandertag 2026</h1><p>Wähle deine Strecke und folge der offiziellen Route</p></header>
+<header><h1>Silvesterwandertag 2026</h1><p>Wähle deine Strecke und folge der offiziellen Route</p></header>
 <main class="wrap">
 <section class="card"><h2>🥾 Wähle deine Wanderroute</h2>
 <div class="routes" role="group" aria-label="Wanderroute auswählen"><button class="route" id="short" type="button" aria-pressed="true">🌿 Kleine Runde<small>Kürzere Wanderstrecke</small></button><button class="route" id="long" type="button" aria-pressed="false">⛰️ Zusatzrunde für Motivierte<small>Erweiterte Strecke</small></button></div>
